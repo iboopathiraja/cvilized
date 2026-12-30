@@ -57,4 +57,8 @@ Then visit http://localhost:5178.
 | `js/motion.js` | Scroll reveals, split text, tilt, magnetic buttons, sticky story, rails |
 | `js/app.js` | Router, home page, template gallery, editor |
 
-To add a template, add a `T(...)` preset to `TEMPLATES` in `js/templates.js` (and optional `.tpl-<id>` flourishes in `css/resume.css`). When you change any asset, bump the `?v=` numbers in `index.html` so browsers fetch the new files.
+To add a template, add a `T(...)` preset to `TEMPLATES` in `js/templates.js` (and optional `.tpl-<id>` flourishes in `css/resume.css`).
+
+## Deploy
+
+Every push to `main` publishes the site to https://cvilized.pages.dev through GitHub Actions (`.github/workflows/deploy.yml`). It stops if a script has a syntax error, and it sets the `?v=` numbers in `index.html` itself so browsers fetch the new files. It needs a `CLOUDFLARE_API_TOKEN` repository secret with the Cloudflare Pages: Edit permission.

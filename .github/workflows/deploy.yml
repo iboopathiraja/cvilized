@@ -1,0 +1,49 @@
+name: Deploy
+
+# Every push to main publishes the site to https://cvilized.pages.dev
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the scripts for syntax errors
+        run: for f in js/*.js; do node --check "$f"; done
+
+      - name: Collect the site files
+        run: |
+          mkdir site
+          cp -r index.html _headers css js favicon.svg apple-touch-icon.png og-image.png LICENSE PRIVACY.md site/
+          # css and js are cached for a year, so give them a new address on every deploy
+          sed -i -E "s/((css|js)\/[a-z]+\.(css|js))\?v=[0-9]+/\1?v=${GITHUB_SHA::8}/" site/index.html
+          grep -c "?v=${GITHUB_SHA::8}" site/index.html
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 9e2f477c3d355e51e335484e3b1e8458
+          command: pages deploy site --project-name=cvilized --branch=main
+
+      - name: Check the live site has this version
+        run: |
+          for i in $(seq 20); do
+            if curl -fsS https://cvilized.pages.dev/ | grep -q "?v=${GITHUB_SHA::8}"; then echo "Live"; exit 0; fi
+            sleep 5
+          done
+          echo "The live site is not showing this version"; exit 1
