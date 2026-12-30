@@ -1,0 +1,8 @@
+# Upload copies and local settings
+dist/
+*.zip
+.claude/
+.wrangler/
+node_modules/
+.env*
+.dev.vars

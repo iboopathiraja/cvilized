@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Privacy: the browser blocks every host not listed here, so résumé data cannot be sent anywhere. See PRIVACY.md. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CVilized — Free résumé builder</title>
+  <meta name="description" content="Build a professional, ATS-friendly résumé with 47 templates, import from PDF or Word, live preview, job matching, and PDF and Word export. Free and private.">
+  <meta property="og:title" content="CVilized — Free résumé builder">
+  <meta property="og:description" content="47 professional, ATS-friendly templates, smart import, live preview and free PDF export. No account needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cvilized.pages.dev/">
+  <meta property="og:image" content="https://cvilized.pages.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#151515">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/resume.css?v=70">
+  <link rel="stylesheet" href="css/app.css?v=70">
+</head>
+<body>
+  <main id="app"></main>
+  <div id="modal-root"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <div id="print-root" aria-hidden="true"></div>
+  <style id="page-style"></style>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/templates.js?v=70"></script>
+  <script src="js/paginate.js?v=70"></script>
+  <script src="js/analyzer.js?v=70"></script>
+  <script src="js/keywords.js?v=70"></script>
+  <script src="js/exporters.js?v=70"></script>
+  <script src="js/docx.js?v=70"></script>
+  <script src="js/pdf.js?v=70"></script>
+  <script src="js/parser.js?v=70"></script>
+  <script src="js/motion.js?v=70"></script>
+  <script src="js/importer.js?v=70"></script>
+  <script src="js/jobs.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+</body>
+</html>
