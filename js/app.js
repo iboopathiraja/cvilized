@@ -248,7 +248,7 @@
       <h2 class="display" data-split>Your next job starts on <b class="hl">page one.</b></h2>
       <p data-reveal>Pick a template or bring your old résumé. Your work saves itself as you go — right here in your browser.</p>
       <div class="hero-cta" data-reveal><a class="btn btn-primary btn-lg" href="#/templates">Choose a template</a><button class="btn btn-lg btn-pill" data-act="open-import">Import my résumé</button></div>
-      <div class="foot"><span>© ${new Date().getFullYear()} CVilized · Free, private, open source (MIT)</span><span><a href="#/templates">Templates</a><a role="button" tabindex="0" data-act="open-import">Import</a><a role="button" tabindex="0" data-act="theme2">Light / Dark</a><a role="button" tabindex="0" data-act="wipe-data">Erase my data</a></span></div>
+      <div class="foot"><span>© ${new Date().getFullYear()} CVilized · Free, private, open source (MIT)</span><span><a href="#/templates">Templates</a><a role="button" tabindex="0" data-act="open-import">Import</a><a role="button" tabindex="0" data-act="readback-file">Test a PDF</a><a role="button" tabindex="0" data-act="theme2">Light / Dark</a><a role="button" tabindex="0" data-act="wipe-data">Erase my data</a></span></div>
     </div></section>`;
 
   /* ================= Router ================= */
@@ -300,7 +300,7 @@
     const C = { g: '#7ccf6f', y: '#f5b62e', v: '#8f8bff', r: '#ec6b5e', b: '#5aa7ff', k: '#181818' };
     const features = [
       ['import', C.k, 'Smart import', 'Drop in an old PDF or Word résumé and every field is filled in for you.', 'No retyping.'],
-      ['score', C.g, 'Résumé check', 'Checks your writing and your layout separately, and takes you to each thing that needs fixing.', 'Know before you apply.'],
+      ['score', C.g, 'Résumé check', 'Checks your writing and layout, then reads your finished PDF back to show what an employer’s system finds in it.', 'Know before you apply.'],
       ['match', C.y, 'Tailor and track', 'Make a copy for each job, see which of its skills you never mention, and log what you sent, where and when.', 'Remember every application.'],
       ['grid', C.v, `${TEMPLATES.length} templates`, 'Classic, modern, creative and ATS-safe designs. Switch any time, keep your words.', 'One click to restyle.'],
       ['eye', C.b, 'Live preview', 'See every keystroke on a real A4 or Letter page, with page-break guides.', 'What you see is the PDF.'],
@@ -313,7 +313,7 @@
       ['Where is my résumé stored?', 'Only in your own browser, on your device. Nothing is uploaded to a server. To move to another computer, open Applications and choose “Back up everything”, then restore that file there.'],
       ['Do you track me or show ads?', 'No. There are no ads, analytics, cookies or accounts. CVilized is open source (MIT licence), so anyone can check the code. A security policy in the page limits it to the font and file-reader libraries it needs, and your résumé is never sent to them. Use “Erase my data” at the bottom of the page to delete everything stored in this browser.'],
       ['Can I import my existing résumé?', 'Yes — PDF (including two-column layouts and LinkedIn exports), Word .docx, text, Markdown, RTF, or a photo/scan. You review every detected field before it is saved.'],
-      ['Will my résumé pass applicant tracking systems?', 'PDFs keep real, selectable text, and templates marked ATS use a single-column layout that parses cleanly. The analyzer flags layout choices that parsers are known to misread. No tool can promise a pass: every employer sets up its system differently.'],
+      ['Will my résumé pass applicant tracking systems?', 'PDFs keep real, selectable text, and templates marked ATS use a single-column layout that parses cleanly. You can also <button type="button" class="jlink" data-act="readback-file">test any résumé PDF</button> to see which details software finds in it. No tool can promise a pass: every employer sets up its system differently.'],
       ['Can I use it on my phone?', 'Yes. The editor switches to an Edit / Preview toggle on small screens, and your work saves automatically.'],
     ];
     const cases = [
@@ -735,6 +735,7 @@
     opts = opts || {};
     RF.importer.open({
       current: opts.current || null,
+      file: opts.file || null,
       onApply: (data, dest) => {
         data.basics.photo = dest === 'replace' && opts.current ? opts.current.data.basics.photo : '';
         if (dest === 'replace' && opts.current && E.doc === opts.current) {
@@ -749,6 +750,19 @@
         location.hash = '#/edit/' + d.id;
         setTimeout(() => toast('Résumé imported — check each section, then pick a design'), 600);
       },
+    });
+  }
+  /* test a finished PDF: this résumé's, or any file */
+  function openReadback(d) {
+    RF.readback.open({
+      doc: d || null,
+      design: () => {
+        const st = d.settings;
+        return [st.layout !== 'single' && 'two columns', st.header === 'split' && 'contact details beside your name', ['left', 'timeline'].includes(st.dateStyle) && 'dates in their own column', st.titleStyle === 'side' && 'headings in the margin', st.skillStyle === 'grid' && 'skills in columns', ['bars', 'dots'].includes(st.skillStyle) && 'skill bars or dots'].filter(Boolean);
+      },
+      simplify: () => { if (d.settings.skillStyle === 'grid') d.settings.skillStyle = 'text'; makeAtsSafe(); },
+      rename: (sec, title) => { sec.title = title; changed({ now: true }); renderPanel(); toast(`Heading changed to “${title}”`); },
+      importFile: (file) => openImporter({ file }),
     });
   }
   RF.ui = { openModal: (o) => openModal(o), toast: (m, i) => toast(m, i), importJsonText: (txt, opts) => importJsonText(txt, !!(opts && opts.current)) };
@@ -1140,7 +1154,7 @@
   function atsPanel() {
     const c = atsChecks(), ok = c.filter((x) => x[0]).length, all = ok === c.length;
     return `<div class="dgroup"><h4>${IC.shield} ATS compatibility</h4>
-      <div class="ats-head ${all ? 'ok' : ''}"><b>${ok}/${c.length}</b><span>${all ? 'This design is fully ATS-safe.' : 'A few design choices can confuse applicant tracking systems.'}</span>${all ? '' : `<button class="btn btn-sm btn-primary" data-act="ats-fix">${IC.sparkles} Make it ATS-safe</button>`}</div>
+      <div class="ats-head ${all ? 'ok' : ''}"><b>${ok}/${c.length}</b><span>${all ? 'No layout problems found.' : 'A few design choices can confuse applicant tracking systems.'}</span>${all ? '' : `<button class="btn btn-sm btn-primary" data-act="ats-fix">${IC.sparkles} Make it ATS-safe</button>`}</div>
       <div class="checks">${c.map(([good, t, d]) => `<div class="chk ${good ? 'ok' : 'warn'}"><span class="ci">${good ? IC.check : IC.alert}</span><div><b>${t}</b><small>${esc(d)}</small></div></div>`).join('')}</div></div>`;
   }
   function makeAtsSafe() {
@@ -1181,6 +1195,7 @@
     return `${J.strip(E.doc)}${E.doc.baseId ? jobGroup : ''}<div class="score-card"><div class="ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="var(--surface-3)" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - a.score / 100)}" style="transition:stroke-dashoffset .6s"/></svg><b>${a.score}</b></div>
       <div><h3>Writing check: <span style="color:${c}">${label}</span></h3><p>${a.checks.length} checks on what you wrote. It is our own checklist, not a score any employer sees. Layout is checked separately below.</p></div></div>
     <div class="stats"><div class="stat"><b>${a.stats.words}</b><span>Words</span></div><div class="stat"><b>${a.stats.bullets}</b><span>Bullets</span></div><div class="stat"><b>${E.pages}</b><span>Pages</span></div><div class="stat"><b>${a.stats.read}m</b><span>Read time</span></div></div>
+    <div class="dgroup"><h4>${IC.eye} What the employer’s system sees</h4><div class="rb-card"><p>Makes your real PDF, reads it back the way application software does, and shows which of your details come through.</p><div><button class="btn btn-sm btn-primary" data-act="readback">Test my PDF</button><button class="btn btn-sm" data-act="readback-file">Test another file</button></div></div></div>
     ${atsPanel()}
     <div class="dgroup"><h4>${IC.shield} Checklist</h4><div class="checks">${a.checks.map((k) => `<div class="chk ${k.status}"><span class="ci">${icon[k.status]}</span><div><b>${k.title}</b><small>${esc(k.detail)}</small>${k.extra && k.extra.length ? `<ul class="issue-list">${k.extra.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>${k.target && k.status !== 'ok' ? `<button class="btn btn-sm go" data-act="fix" data-target="${k.target}">Fix</button>` : ''}</div>`).join('')}</div></div>
     ${E.doc.baseId ? '' : jobGroup}
@@ -1505,6 +1520,8 @@
       case 'home': location.hash = '#/'; break;
       case 'import': importJson(false); break;
       case 'open-import': openImporter({}); break;
+      case 'readback': openReadback(E.doc); break;
+      case 'readback-file': openReadback(null); break;
       case 'wipe-data':
         confirmBox('Erase all your data?', 'This permanently deletes every résumé, application, photo and setting saved by CVilized in this browser. It cannot be undone. To keep a copy, first use “Back up everything” on the Applications page.', 'Erase everything', true).then((ok) => {
           if (!ok) return;
@@ -1526,8 +1543,8 @@
       case 'zoom-fit': E.zoom = null; renderPreview(); break;
       case 'mview': setMview(a.dataset.v); break;
       case 'export':
-        openMenu(a, `<div class="menu-label">Download as</div>${mi('pdf', 'file', 'PDF document', 'Best for applications · Ctrl+P')}${mi('word', 'file', 'Word (.docx)', 'When the employer asks for a Word file')}${mi('txt', 'list', 'Plain text (.txt)', 'For online application forms')}${mi('md', 'code', 'Markdown (.md)')}${mi('json', 'download', 'JSON backup', 'Re-import later or on another device')}<hr>${mi('copy', 'copy', 'Copy as plain text')}${mi('print', 'printer', 'Print on paper')}`,
-          (v) => { exportAs(v); });
+        openMenu(a, `<div class="menu-label">Download as</div>${mi('pdf', 'file', 'PDF document', 'Best for applications · Ctrl+P')}${mi('word', 'file', 'Word (.docx)', 'When the employer asks for a Word file')}${mi('txt', 'list', 'Plain text (.txt)', 'For online application forms')}${mi('md', 'code', 'Markdown (.md)')}${mi('json', 'download', 'JSON backup', 'Re-import later or on another device')}<hr>${mi('readback', 'eye', 'Test how it reads', 'What software finds in your PDF')}${mi('copy', 'copy', 'Copy as plain text')}${mi('print', 'printer', 'Print on paper')}`,
+          (v) => { if (v === 'readback') openReadback(E.doc); else exportAs(v); });
         break;
       case 'more':
         openMenu(a, `${mi('rename', 'type', 'Rename résumé')}${mi('tailor', 'target', 'Tailor for a job')}${mi('dup', 'copy', 'Duplicate résumé')}${mi('import-file', 'upload', 'Import from résumé file', 'PDF, Word, TXT, image…')}${mi('import', 'download', 'Restore JSON backup')}${mi('sample', 'sparkles', 'Load example content')}<hr>${mi('shortcuts', 'keyboard', 'Keyboard shortcuts')}${mi('home', 'home', 'All résumés')}<hr>${mi('clear', 'x', 'Clear all content', '', 'danger')}${mi('delete', 'trash', 'Delete résumé', '', 'danger')}`, async (v) => {

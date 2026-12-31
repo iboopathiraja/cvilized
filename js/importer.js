@@ -32,6 +32,9 @@
   class ImportError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
 
   /* ---------------- PDF ---------------- */
+  const bare = (t) => String(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z]/g, '');
+  const DATED = /\b(?:19|20)\d{2}\b|['’]\d{2}\b/;
+  const HEADINGS = new Set(Object.values(P.DICT_SRC).flat().map(bare));
   function groupLines(items, page) {
     items.sort((a, b) => a.y - b.y || a.x - b.x);
     const rows = [];
@@ -48,7 +51,7 @@
           const gap = it.x - (prev.x + prev.w);
           const sz = Math.max(4, Math.min(it.h, prev.h));
           if (gap > sz * 1.0) text += '\t';
-          else if (gap > sz * 0.18 && !/\s$/.test(text) && !/^\s/.test(it.str)) text += ' ';
+          else if ((gap > sz * 0.18 || (prev.sp && gap > -sz * 0.1)) && !/\s$/.test(text) && !/^\s/.test(it.str)) text += ' ';
         }
         text += it.str;
         if (textX == null && !/^\s*[•●▪■◦○►➢✓\-–*·\uf0b7\uf0a7]\s*$/.test(it.str) && it.str.trim()) textX = it.x;
@@ -83,7 +86,11 @@
     if (best && best.b - best.a >= 9) {
       const g = (best.a + best.b) / 2;
       const L = its.filter((i) => i.x + i.w <= g), R = its.filter((i) => i.x >= g);
-      if (L.length > its.length * 0.12 && R.length > its.length * 0.12) cols = { g, L, R, F: its.filter((i) => i.x < g && i.x + i.w > g) };
+      // a short sidebar holds few words, but unlike a column of dates it has headings of its own
+      const side = (a) => a.length > its.length * 0.12 || (a.length >= 6 && a.length > its.length * 0.03 && groupLines(a.slice(), page).some((l) => HEADINGS.has(bare(l.text))));
+      // dates and places lined up at the right belong to the jobs beside them, however few words the page has
+      const dateCol = (a) => { const ls = groupLines(a.slice(), page); return ls.filter((l) => DATED.test(l.text)).length >= ls.length * 0.3 && !ls.some((l) => HEADINGS.has(bare(l.text))); };
+      if (side(L) && side(R) && !dateCol(R)) cols = { g, L, R, F: its.filter((i) => i.x < g && i.x + i.w > g) };
     }
     if (!cols) return withColumn(groupLines(its, page));
     // a full-width header: rows near the top that contain gutter-crossing items
@@ -112,7 +119,7 @@
       if (e && e.name === 'PasswordException') throw new ImportError('This PDF is password-protected. Remove the password and try again.', 'pw');
       throw new ImportError('This file could not be read as a PDF.', 'bad');
     }
-    const lines = [];
+    const lines = [], simple = []; // simple: every row read straight across the page, ignoring columns
     let chars = 0;
     const pages = Math.min(doc.numPages, 8);
     for (let p = 1; p <= pages; p++) {
@@ -120,14 +127,18 @@
       const page = await doc.getPage(p);
       const vp = page.getViewport({ scale: 1 });
       const tc = await page.getTextContent();
-      const items = tc.items.filter((i) => 'str' in i).map((i) => {
+      const items = [];
+      tc.items.filter((i) => 'str' in i).forEach((i) => {
+        // a space written in the file separates words even where the gap is narrow
+        if (!i.str.trim()) { if (i.str && items.length) items[items.length - 1].sp = true; return; }
         const t = i.transform; const h = Math.hypot(t[2], t[3]) || i.height || 10;
         chars += i.str.trim().length;
-        return { str: i.str, x: t[4], y: vp.height - t[5] - h * 0.8, w: i.width, h };
+        items.push({ str: i.str, x: t[4], y: vp.height - t[5] - h * 0.8, w: i.width, h });
       });
+      simple.push(...withColumn(groupLines(items.slice(), p)));
       lines.push(...pageLines(items, vp.width, p, vp.height));
     }
-    return { lines, chars, doc, pages };
+    return { lines, simple, chars, doc, pages, total: doc.numPages };
   }
   async function ocrPdf(doc, progress) {
     const T = await loadLib('ocr').catch(() => { throw new ImportError('Could not load the text recognition engine. Check your internet connection.', 'lib'); });
@@ -407,8 +418,9 @@
       close();
       if (opts.onApply) opts.onApply(data, dest);
     }
+    if (opts.file) handleFile(opts.file);
     return close;
   }
 
-  RF.importer = { open, extract, loadLib };
+  RF.importer = { open, extract, loadLib, readPdf };
 })();

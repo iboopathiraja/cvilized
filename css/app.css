@@ -629,7 +629,7 @@ section.band { padding: 130px 0; position: relative; }
 
 /* ---------------- Import modal ---------------- */
 .modal.imp .modal-body { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
-#imp-root { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
+#imp-root, #rb-root { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
 .imp-drop-wrap { max-width: 720px; width: 100%; margin: 0 auto; padding: 34px 24px; }
 .imp-drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 24px 30px; border: 1.5px dashed var(--rule-2); border-radius: 22px; cursor: pointer; text-align: center; transition: .4s var(--ease); background: var(--card); }
 .imp-drop:hover, .imp-drop.over { border-color: var(--accent); background: var(--accent-soft); }
@@ -1877,4 +1877,50 @@ button.kw { font-family: inherit; background: transparent; }
   .continue-head { flex-direction: column; align-items: flex-start; }
   .jempty { padding: 22px 20px; }
   .jtail { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- What the employer's system sees ---------- */
+.rb-card { padding: 14px; border: 1.5px solid var(--rule-2); border-radius: 12px; background: var(--card); }
+.rb-card p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.rb-card > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.rb .ci { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.rb .ci svg { width: 12px; height: 12px; stroke-width: 3; }
+.rb .ok > .ci { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+.rb .warn > .ci { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.rb .bad > .ci { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+.rb-verdict { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
+.rb-verdict .ci { width: 34px; height: 34px; margin-top: 1px; }
+.rb-verdict .ci svg { width: 17px; height: 17px; }
+.rb-verdict h4 { margin: 0 0 4px; font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; outline: none; }
+.rb-verdict p { margin: 0; font-size: 14px; }
+.rb-fix { margin-bottom: 24px; padding: 14px 16px; border: 1.5px solid var(--rule-2); border-radius: 12px; background: var(--card); }
+.rb-fix h4, .rb-sec h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.rb-fix ul, .rb-sec ul { list-style: none; margin: 0; padding: 0; }
+.rb-fix li { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 10px 0; }
+.rb-fix li:last-child { padding-bottom: 2px; }
+.rb-fix li + li { border-top: 1px solid var(--rule); }
+.rb-fix li > div { min-width: 0; }
+.rb-fix .btn { flex: none; }
+.rb-fix b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.rb-fix small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.rb-sec { margin-bottom: 20px; }
+.rb-row { display: flex; gap: 11px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.rb-row > div { min-width: 0; overflow-wrap: anywhere; }
+.rb-row b { font-weight: 600; margin-right: 8px; }
+.rb-row div > span { color: var(--ink-2); }
+.rb-row small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.rb-lead { font-size: 13.5px !important; line-height: 1.55; }
+.imp-drop-wrap .rb-lead { margin: 20px 0 0 !important; }
+.rb .imp-right-head { gap: 10px; flex-wrap: wrap; }
+.rb-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule); }
+.rb-seg button { height: 30px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; color: var(--ink-2); font: 500 12.5px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.rb-seg button:hover { color: var(--ink); }
+.rb-seg button.on { background: var(--ink); color: var(--card); }
+.rb-file { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+@media (max-width: 620px) { .rb-fix li { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 960px) {
+  .rb .imp-review { display: block; overflow-y: auto; }
+  .rb .imp-left { overflow: visible; border-right: 0; padding-bottom: 14px; }
+  .rb .imp-right { display: flex; }
+  .rb .imp-right pre { flex: none; overflow: visible; }
 }

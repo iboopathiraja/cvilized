@@ -177,16 +177,16 @@
   }
 
   /* ---------------- Contact & name ---------------- */
-  const NAME_OK = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ.'’\- ]*[A-Za-zÀ-ÖØ-öø-ÿ.]$/;
+  const NAME_OK = /^\p{L}[\p{L}\p{M}.'’\- ]*[\p{L}\p{M}.]$/u;
   function nameLike(t) {
-    t = t.replace(/^name\s*[:\-]\s*/i, '').trim();
+    t = t.replace(/^name\s*[:\-]\s*/i, '').replace(/^[>»›#~*|\s]+/, '').trim();
     if (letterSpaced(t)) t = unspace(t);
     const w = words(t);
     if (w.length < 1 || w.length > 5 || t.length > 42 || t.length < 3) return null;
     if (!NAME_OK.test(t) || EMAIL_RE.test(t) || DICT[normH(t)]) return null;
     if (TITLE_WORDS.test(t) || ORG_WORDS.test(t) || SCHOOL_WORDS.test(t)) return null;
     if (w.length === 1 && t.length < 4) return null;
-    if (!w.every((x) => /^[A-ZÀ-ÖØ-Þ]/.test(x) || /^(de|da|del|della|der|di|du|van|von|bin|al|el|la|le|y|e|dos|das)$/.test(x))) return null;
+    if (!w.every((x) => /^\p{Lu}/u.test(x) || /^(de|da|del|della|der|di|du|van|von|bin|al|el|la|le|y|e|dos|das)$/.test(x))) return null;
     return isAllCaps(t) ? titleCase(t) : t;
   }
   function findPhone(text) {

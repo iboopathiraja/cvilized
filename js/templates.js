@@ -309,6 +309,12 @@
   }
 
   /* ---------- Main renderer ---------- */
+  // an accent that is hard to see on the sidebar colour is not used there
+  function contrast(a, b) {
+    const lum = (h) => { const n = parseInt(String(h).slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].reduce((t, v, i) => { v /= 255; return t + (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][i]; }, 0); };
+    const x = lum(a), y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
   function paperDims(p) { return p === 'letter' ? { w: 215.9, h: 279.4 } : { w: 210, h: 297 }; }
 
   function renderResume(data, s, opts) {
@@ -333,7 +339,7 @@
       `--fs:${s.fontSize}pt`, `--lh:${s.lineHeight}`, `--m:${s.margin}mm`, `--my:${s.marginY == null || s.marginY === '' ? s.margin : s.marginY}mm`, `--gap:${s.sectionGap}pt`, `--side-w:${s.sideWidth}%`,
       `--page-w:${dims.w}mm`, `--page-h:${dims.h}mm`, `--pages:${opts.pages || 1}`,
     ].filter(Boolean).join(';');
-    const attrs = `data-layout="${layout}" data-side="${hasSide ? s.side : 'none'}" data-header="${header}" data-title="${s.titleStyle}" data-skill="${s.skillStyle}" data-date="${s.dateStyle}"${s.side === 'dark' && s.sideBg ? ' data-sidebg="custom"' : ''}${s.ats ? ' data-ats="1"' : ''} data-bullet="${esc(s.bulletStyle || 'disc')}"`;
+    const attrs = `data-layout="${layout}" data-side="${hasSide ? s.side : 'none'}" data-header="${header}" data-title="${s.titleStyle}" data-skill="${s.skillStyle}" data-date="${s.dateStyle}"${s.side === 'dark' && s.sideBg && contrast(s.accent, s.sideBg) >= 3 ? ' data-sidebg="custom"' : ''}${s.ats ? ' data-ats="1"' : ''} data-bullet="${esc(s.bulletStyle || 'disc')}"`;
     const main = mainSecs.map((x) => renderSection(x, s)).join('');
     const side = sideSecs.map((x) => renderSection(x, s)).join('');
     const fullHeader = header === 'banner' || header === 'banner-light' || (hasSide && s.side === 'plain' && header !== 'side');

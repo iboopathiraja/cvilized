@@ -28,7 +28,7 @@ Some free, open-source resources are loaded from public CDNs. They receive a nor
 | Service | When | Why |
 | --- | --- | --- |
 | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | Page load and when you pick a font | Typefaces |
-| cdnjs (`cdnjs.cloudflare.com`) | Only when you import a PDF or Word file | pdf.js, JSZip |
+| cdnjs (`cdnjs.cloudflare.com`) | Only when you import a PDF or Word file, or test how a PDF reads | pdf.js, JSZip |
 | jsDelivr (`cdn.jsdelivr.net`) | When you import an image or scanned PDF | Tesseract.js OCR engine and language data |
 | jsDelivr (`cdn.jsdelivr.net`) | When you download a PDF | pdf-lib, fontkit and the font files your design uses. The PDF is made on your device |
 

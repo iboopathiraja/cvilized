@@ -19,7 +19,7 @@
   function getFont(slug, subset, weight, style) {
     const url = `https://cdn.jsdelivr.net/fontsource/fonts/${slug}@5/${subset}-${weight}-${style}.ttf`;
     if (!files.has(url)) {
-      const job = fetch(url).then((r) => { if (r.ok) return r.arrayBuffer(); if (r.status === 404) return null; throw new Error('font ' + r.status); });
+      const job = fetch(url, window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : {}).then((r) => { if (r.ok) return r.arrayBuffer(); if (r.status === 404) return null; throw new Error('font ' + r.status); });
       job.catch(() => files.delete(url));
       files.set(url, job);
     }
@@ -118,7 +118,7 @@
       el.querySelectorAll('.r-desc li').forEach((li) => want(getComputedStyle(li), '•–›'));
       const load = async (key, slug, w, style, subset) => {
         const id = `${slug}|${subset}|${w}|${style}`;
-        if (!embedded.has(id)) embedded.set(id, getFont(slug, subset, w, style).then(async (buf) => { if (!buf) return null; const font = await pdf.embedFont(buf, { subset: false, features: { liga: false, clig: false, dlig: false } }); return { font, has: new Set(font.getCharacterSet()) }; }));
+        if (!embedded.has(id)) embedded.set(id, getFont(slug, subset, w, style).then(async (buf) => { if (!buf) return null; const font = await pdf.embedFont(buf, { subset: false, features: { liga: false, clig: false, dlig: false, calt: false, rclt: false } }); return { font, has: new Set(font.getCharacterSet()) }; }));
         return embedded.get(id);
       };
       const faces = new Map();

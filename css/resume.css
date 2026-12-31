@@ -1,5 +1,5 @@
 /* ============ Resume document styles (shared by preview, thumbnails and print) ============ */
-.resume {
+.resume { font-variant-ligatures: none;
   --ink: #1f2937; --body: #374151; --muted: #6b7280; --line: #e5e7eb;
   --hl: var(--accent); --deco: var(--accent);
   --tint: color-mix(in srgb, var(--accent) 9%, #fff);

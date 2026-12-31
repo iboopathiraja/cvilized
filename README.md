@@ -32,6 +32,7 @@ Then visit http://localhost:5178.
 - **Design controls**: accent and sidebar colours, 3 layouts, 3 sidebar styles, 9 header styles, 16 section-title styles, 5 skill displays, 4 date layouts, 30 fonts, font size, line spacing, margins, section spacing, photo shape, date formats, and an automatic **Fit to one page**.
 - **Analyzer**: writing checks (contact details, summary length, quantified achievements, action verbs, weak phrases, date order, bullet length and more) with **Fix** buttons, plus 10 separate layout checks for applicant tracking systems. The score is our own checklist, not one employers see.
 - **Job match**: paste a job description to see which of its skills and requirements your résumé covers. Pay, perks and equal-opportunity text are ignored.
+- **What the employer’s system sees**: makes the real PDF, reads it back twice (following the columns, and straight across the page like simple software), compares the result with what you typed and offers fixes. Also tests any PDF made elsewhere.
 - **Tailored versions**: make a copy of a résumé for one job, compare it with the main one line by line, and pull over changed contact details.
 - **Application log**: company, role, link, status, dates, follow-ups and notes. Marking an application as sent freezes a copy of the exact résumé. CSV export, and one backup file for all résumés and applications.
 - **Export**: one-click PDF (made in the browser: selectable text, embedded fonts, live links, exact paper size), Word (real .docx, no tables or text boxes), Markdown, plain text, JSON backup / import, copy to clipboard.
@@ -53,6 +54,7 @@ Then visit http://localhost:5178.
 | `js/pdf.js` | PDF export: draws the paginated page into a PDF with pdf-lib |
 | `js/parser.js` | Résumé text parser (headings, contacts, dates, entries, skills, languages) — also runs in Node |
 | `js/importer.js` | File reading (PDF columns, DOCX XML, RTF, OCR) and the import review screen |
+| `js/readback.js` | Reads a finished PDF back and compares it with the résumé |
 | `js/jobs.js` | Tailored versions, application log, full backup and restore |
 | `js/motion.js` | Scroll reveals, split text, tilt, magnetic buttons, sticky story, rails |
 | `js/app.js` | Router, home page, template gallery, editor |
