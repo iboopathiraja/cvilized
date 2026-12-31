@@ -1924,3 +1924,105 @@ button.kw { font-family: inherit; background: transparent; }
   .rb .imp-right { display: flex; }
   .rb .imp-right pre { flex: none; overflow: visible; }
 }
+
+/* ==========================================================================
+   SCREEN FIT — one place for the size-by-size corrections. Keep this last.
+   ========================================================================== */
+/* room for g, p and y below the line while words slide in */
+.split .w { padding-bottom: .28em; margin-bottom: -.28em; }
+.split:not(.in) .w > span { transform: translateY(140%); }
+.docname { text-overflow: ellipsis; }
+.steps2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.sv-line small { white-space: nowrap; }
+.foot a { display: inline-block; white-space: nowrap; }
+/* same side gap as renderPreview() leaves, so the page never scrolls sideways at "fit" */
+@media (min-width: 820.02px) { .canvas-inner { padding-left: 32px; padding-right: 32px; } }
+@media (max-width: 1400px) { .page-tag { right: 6px; transform: translateY(8px) scale(.85); } .page-tag span { display: none; } }
+
+/* wide: paperclips move out of the headline's way */
+@media (min-width: 1500px) {
+  .hero .asterisk.a1 { left: max(10px, calc(50% - 790px)); }
+  .hero .asterisk.a2 { right: max(10px, calc(50% - 760px)); }
+}
+/* small laptops: the centred menu must clear the buttons on the right */
+@media (min-width: 1200px) and (max-width: 1339.98px) { .dock a { padding: 9px 10px; font-size: 13px; } }
+@media (max-width: 1199.98px) { .dock a.opt-sm { display: none; } }
+@media (min-width: 900px) and (max-width: 1079.98px) { .nav-right .btn .hide-sm { display: none; } .nav-right .btn { padding: 0 14px; } }
+@media (max-width: 1240px) { .final .asterisk { display: none; } }
+
+@media (max-width: 960px) {
+  .steps2 { grid-template-columns: minmax(0, 1fr); }
+  .stepview { min-height: 0; }
+  .foot { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+  .foot a { margin: 0; padding: 6px 10px; }
+}
+@media (max-width: 820px) {
+  /* headline stays on its two designed lines at every phone and tablet width */
+  .hero h1 { font-size: 9vw; }
+  .hero h1 .row { white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .hero-cta { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .stepview { padding: 16px; }
+  .step2 { padding: 18px; }
+  .jtop:has(~ .jempty) { flex-wrap: nowrap; align-items: start; }
+  .paper-mini { width: 112px; padding: 12px 10px; }
+  .paper-mini.old { transform: rotate(-8deg) translate(-64px, 8px); }
+  .paper-mini.new { transform: rotate(5deg) translate(58px, -6px); }
+  .files { gap: 8px; }
+  .files span { width: 60px; height: 76px; padding: 8px; font-size: 12.5px; }
+}
+@media (max-width: 400px) {
+  .h2 { font-size: clamp(30px, 10.2vw, 40px); }
+  .dock a { padding: 9px 10px; font-size: 12.5px; }
+  .tape { font-size: 9px; gap: 7px; padding: 8px 10px; letter-spacing: .04em; white-space: nowrap; }
+  .kw-cloud { padding-left: 10px; padding-right: 10px; }
+  .kw-cloud span { font-size: 12px; padding: 7px 10px; }
+  .g-hand { font-size: 23px; }
+}
+/* phones held sideways */
+@media (max-height: 500px) and (max-width: 899px) {
+  .dock { bottom: 8px; padding: 3px; }
+  .dock a { padding: 6px 12px; font-size: 12.5px; }
+  .hero { padding-top: 90px; }
+}
+/* iPhones zoom the whole page when a field with smaller text is tapped */
+@media (pointer: coarse) and (max-width: 960px) {
+  .input, .select, .textarea, .docname, .g-tools .search .input, [contenteditable="true"] { font-size: 16px; }
+}
+/* small tablets: a slimmer editor panel, and the 12px gutter renderPreview() uses below 600px */
+@media (min-width: 820.02px) and (max-width: 960px) { .ebody { grid-template-columns: 360px minmax(0, 1fr); } }
+@media (min-width: 820.02px) and (max-width: 1040px) { .canvas-inner { padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 400px) {
+  .sv-line b { min-width: 74px; }
+  .files { gap: 6px; }
+  .files span { width: 54px; }
+  .hero-note-hand, .hand { font-size: 21px; }
+}
+@media (max-width: 480px) {
+  .win-body { grid-template-columns: minmax(0, 1fr); height: 420px; }
+  .win-canvas { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .win-canvas .thumb { width: 100%; max-width: 330px; }
+}
+/* template preview: keep Close and "Use this template" in reach on phones */
+@media (max-width: 900px) {
+  .tpv-cta { position: sticky; bottom: -16px; margin: auto -16px -16px; padding: 10px 16px 14px; background: var(--paper); }
+}
+@media (max-width: 480px) {
+  .tpv-title { display: none; }
+  .tpv-bar { gap: 6px; padding: 8px; }
+  .tpv .tpv-views button { padding: 0 9px; }
+}
+@media (max-width: 900px) {
+  .modal-bg:has(> .tpv-modal) { padding: 8px; }
+  .modal.tpv-modal { height: calc(100vh - 16px); height: calc(100dvh - 16px); }
+}
+@media (max-width: 400px) {
+  .modal-foot { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .modal-foot .btn { padding: 0 12px; font-size: 13.5px; }
+}
+@media (max-width: 400px) { .modal-bg { padding: 12px; } }
+/* phone browsers' own bars: size dialogs to what is really visible */
+@media (max-width: 900px) { @supports (height: 100dvh) { .modal:not(.tpv-modal) { max-height: calc(100dvh - 24px); } .modal.wide:not(.tpv-modal) { height: calc(100dvh - 48px); } } }
+/* reserve the scrollbar's room so "Fit width" never adds a sideways one */
+.tpv-canvas { scrollbar-gutter: stable; }

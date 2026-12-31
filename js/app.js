@@ -635,7 +635,7 @@
     function fit() {
       if (!layout || !bgEl) return;
       const cv = bgEl.querySelector('#pv-canvas'), pg = bgEl.querySelector('#pv-pages');
-      const aw = cv.clientWidth - 64, ah = cv.clientHeight - 64;
+      const pad = 2 * parseFloat(getComputedStyle(cv).paddingLeft), aw = cv.clientWidth - pad, ah = cv.clientHeight - pad;
       let z;
       if (st.view === 'width') z = aw / layout.W;
       else if (st.view === 'spread') z = Math.min(aw / (2 * layout.W + 28), ah / layout.H);
