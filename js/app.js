@@ -248,7 +248,7 @@
       <h2 class="display" data-split>Your next job starts on <b class="hl">page one.</b></h2>
       <p data-reveal>Pick a template or bring your old résumé. Your work saves itself as you go — right here in your browser.</p>
       <div class="hero-cta" data-reveal><a class="btn btn-primary btn-lg" href="#/templates">Choose a template</a><button class="btn btn-lg btn-pill" data-act="open-import">Import my résumé</button></div>
-      <div class="foot"><span>© ${new Date().getFullYear()} CVilized · Free, private, open source (MIT)</span><span><a href="#/templates">Templates</a><a role="button" tabindex="0" data-act="open-import">Import</a><a role="button" tabindex="0" data-act="readback-file">Test a PDF</a><a role="button" tabindex="0" data-act="theme2">Light / Dark</a><a role="button" tabindex="0" data-act="wipe-data">Erase my data</a></span></div>
+      <div class="foot"><span>© ${new Date().getFullYear()} CVilized · Free, private, open source (AGPL-3.0)</span><span><a href="https://github.com/iboopathiraja/cvilized" target="_blank" rel="noopener noreferrer">Source code</a><a href="#/templates">Templates</a><a role="button" tabindex="0" data-act="open-import">Import</a><a role="button" tabindex="0" data-act="readback-file">Test a PDF</a><a role="button" tabindex="0" data-act="theme2">Light / Dark</a><a role="button" tabindex="0" data-act="wipe-data">Erase my data</a></span></div>
     </div></section>`;
 
   /* ================= Router ================= */
@@ -311,7 +311,7 @@
     const faqs = [
       ['Is CVilized really free?', 'Yes. Every template, the analyzer, import and every download format are free. There is no paywall at the download step and no account to create.'],
       ['Where is my résumé stored?', 'Only in your own browser, on your device. Nothing is uploaded to a server. To move to another computer, open Applications and choose “Back up everything”, then restore that file there.'],
-      ['Do you track me or show ads?', 'No. There are no ads, analytics, cookies or accounts. CVilized is open source (MIT licence), so anyone can check the code. A security policy in the page limits it to the font and file-reader libraries it needs, and your résumé is never sent to them. Use “Erase my data” at the bottom of the page to delete everything stored in this browser.'],
+      ['Do you track me or show ads?', 'No. There are no ads, analytics, cookies or accounts. CVilized is open source (AGPL-3.0 licence), so anyone can check the code. A security policy in the page limits it to the font and file-reader libraries it needs, and your résumé is never sent to them. Use “Erase my data” at the bottom of the page to delete everything stored in this browser.'],
       ['Can I import my existing résumé?', 'Yes — PDF (including two-column layouts and LinkedIn exports), Word .docx, text, Markdown, RTF, or a photo/scan. You review every detected field before it is saved.'],
       ['Will my résumé pass applicant tracking systems?', 'PDFs keep real, selectable text, and templates marked ATS use a single-column layout that parses cleanly. You can also <button type="button" class="jlink" data-act="readback-file">test any résumé PDF</button> to see which details software finds in it. No tool can promise a pass: every employer sets up its system differently.'],
       ['Can I use it on my phone?', 'Yes. The editor switches to an Edit / Preview toggle on small screens, and your work saves automatically.'],

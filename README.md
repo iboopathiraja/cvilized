@@ -8,7 +8,9 @@ Your résumé never leaves your device. There are no analytics, ads, cookies or 
 
 ## License
 
-[MIT](LICENSE). You're free to use, modify and redistribute it. Contributions are welcome: keep it dependency-free and never add code that sends user data off the device.
+Copyright © 2026 iboopathiraja. Licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). You're free to use, modify and redistribute it, but if you distribute it, or run a modified version as a website, you must offer its users the complete source code under the same licence. Versions released before this change remain available under the MIT License.
+
+Contributions are welcome: keep it dependency-free and never add code that sends user data off the device.
 
 ## Run it
 
